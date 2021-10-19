@@ -47,8 +47,10 @@ public class FillSchematic extends AbstractSchematic {
             return Blocks.AIR.defaultBlockState();
         }
         for (BlockState placeable : approxPlaceable) {
-            if (bom.matches(placeable)) {
-                return placeable;
+            if ( placeable != null ) {
+                if (bom.matches(placeable)) {
+                    return placeable;
+                }
             }
         }
         return bom.getAnyBlockState();
